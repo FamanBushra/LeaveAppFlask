@@ -1,0 +1,282 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Surana College - Leave Application Login</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url("{{ url_for('static', filename='images/surana.jpeg') }}") no-repeat center center/cover;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 0;
+    }
+
+    /* Main Title with Logo */
+    .main-title {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 54px;
+        font-weight: 900;
+        color: white;
+        margin: 30px 0;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+        letter-spacing: 1.5px;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .main-title img {
+        height: 70px;
+        width: 70px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.97);
+        padding: 60px 50px;
+        border-radius: 20px;
+        box-shadow: 0px 12px 35px rgba(0,0,0,0.3);
+        width: 480px;
+        animation: fadeIn 0.6s ease-in-out;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        text-align: center;
+        color: #003366;
+        margin-bottom: 30px;
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    label {
+        font-weight: bold;
+        color: #222;
+        display: block;
+        margin-bottom: 8px;
+        font-size: 17px;
+        text-align: left;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 24px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+    input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 10px rgba(0,123,255,0.3);
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(90deg, #007bff, #0056b3);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 18px;
+        letter-spacing: 1px;
+        transition: background 0.3s ease, transform 0.1s ease;
+    }
+    button:hover {
+        background: linear-gradient(90deg, #0056b3, #003d80);
+    }
+    button:active {
+        transform: scale(0.97);
+    }
+
+    p {
+        margin-top: 20px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .success {
+        color: green;
+        margin-bottom: 14px;
+        font-weight: bold;
+        font-size: 15px;
+    }
+    .error {
+        color: red;
+        margin-bottom: 14px;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    /* Footer Section */
+    .links-box {
+        position: relative;
+        z-index: 1;
+        margin-top: 40px;
+        background: #003366;
+        padding: 40px 20px;
+        width: 100%;
+        box-shadow: 0px -4px 15px rgba(0,0,0,0.4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        width: 80%;
+        margin-bottom: 25px;
+    }
+
+    .links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: white;
+        color: #003366;
+        font-weight: bold;
+        font-size: 17px;
+        border-radius: 10px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .links a:hover {
+        background: #007bff;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .links i {
+        margin-right: 8px;
+    }
+
+    /* Bigger Map */
+    .map {
+        width: 95%;
+        max-width: 1200px;
+        height: 500px;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Floating social buttons */
+    .social-buttons {
+        position: fixed;
+        top: 50%;
+        left: 20px;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        z-index: 2;
+    }
+
+    .social-buttons a {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: white;
+        color: #003366;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .social-buttons a:hover {
+        background: #007bff;
+        color: white;
+        transform: scale(1.1);
+    }
+</style>
+</head>
+<body>
+
+<!-- Big Title with Logo -->
+<div class="main-title">
+    <img src="{{ url_for('static', filename='images/suranacollegelogo.jpeg') }}" alt="Surana College Logo">
+    Surana College(Autonomous)
+</div>
+
+<!-- Login Box -->
+<div class="container">
+  <h2>Login</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat,msg in messages %}<div class="{{cat}}">{{msg}}</div>{% endfor %}
+  {% endwith %}
+  <form method="POST" action="/login">
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <label>Password:</label>
+    <input type="password" name="password" placeholder="Enter your password" required>
+    <button type="submit">Login</button>
+  </form>
+  <p><a href="/signup">Signup</a> | <a href="/forgot-password">Forgot Password?</a></p>
+</div>
+
+<!-- Footer with Links + Big Map -->
+<div class="links-box">
+    <div class="links">
+        <a href="https://www.suranacollege.edu.in/pg-courses/" target="_blank"><i class="fas fa-graduation-cap"></i> PG Courses</a>
+        <a href="https://www.suranacollege.edu.in/" target="_blank"><i class="fas fa-globe"></i> Website</a>
+        <a href="https://suranacollege.edu.in/contact" target="_blank"><i class="fas fa-phone"></i> Contact</a>
+    </div>
+    <iframe class="map" 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.462839259865!2d77.4710647746072!3d12.876091387423058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3f78c2d42f03%3A0xf2e95f2b88d6a3b6!2sSurana%20College%2C%20Kengeri%20Campus!5e0!3m2!1sen!2sin!4v1692442140923!5m2!1sen!2sin" 
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- Floating Social Media Buttons -->
+<div class="social-buttons">
+    <a href="https://www.youtube.com/@SuranaCollegeSouthendCampus" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.instagram.com/suranacollegepeenyaofficial/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.linkedin.com/school/surana/posts/?feedView=all" target="_blank"><i class="fab fa-linkedin"></i></a>
+</div>
+
+</body>
+</html>
